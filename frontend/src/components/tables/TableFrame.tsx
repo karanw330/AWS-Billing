@@ -6,7 +6,7 @@ import styles from './Tables.module.css';
 
 export function TableFrame({ label, minWidth, children }: { label: string; minWidth: number; children: ReactNode }) {
   return <div className={styles.scroll} tabIndex={0} role="region" aria-label={label}>
-    <Table aria-label={label} className={styles.table} miw={minWidth} verticalSpacing={10} horizontalSpacing={14}>
+    <Table aria-label={label} className={styles.table} miw={minWidth} verticalSpacing={7} horizontalSpacing={12}>
       {children}
     </Table>
   </div>;
@@ -17,7 +17,7 @@ export function TableFooter({ total, offset, page, pageSize, pages, setPage, res
   setPage: (page: number) => void; resize: (size: number) => void; pageSizes: number[];
 }) {
   return <div className={styles.footer}>
-    <Text size="xs" c="dimmed" aria-live="polite">
+    <Text size="sm" c="dimmed" className={styles.tabular} aria-live="polite">
       {total > 0 ? 'Showing ' + number(offset + 1) + '–' + number(Math.min(offset + pageSize, total)) + ' of ' + number(total) : '0 results'}
     </Text>
     <Group gap={10} wrap="wrap">

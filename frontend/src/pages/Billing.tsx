@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Drawer, Group, Select, Stack, Table, Text, UnstyledButton } from '@mantine/core';
-import { IconCalendar, IconChevronDown, IconCurrencyDollar, IconReceipt2, IconUsersGroup } from '@tabler/icons-react';
+import { IconCalendar, IconChevronDown } from '@tabler/icons-react';
 import { ServiceBreakdown } from '../components/charts/SpendCharts';
 import { DetailRows, Empty, MetricCard, Panel } from '../components/common/Display';
 import { TableFooter, TableFrame } from '../components/tables/TableFrame';
@@ -19,8 +19,8 @@ function InvoiceDetails({ invoice, range, onClose }: { invoice: Invoice | null; 
     closeButtonProps={{ 'aria-label': 'Close invoice summary' }}>
     {invoice && <Stack gap="md">
       <div>
-        <Text size="xs" c="dimmed">{invoice.id} · Demo invoice</Text>
-        <Text size="xl" fw={700}>{money(invoice.chargeCents)} USD</Text>
+        <Text size="xs" c="dimmed"><code>{invoice.id}</code> · Demo invoice</Text>
+        <Text size="xl" fw={700} className={table.drawerAmount}>{money(invoice.chargeCents)} USD</Text>
       </div>
       <DetailRows entries={[
         { label: 'Tenant', value: invoice.tenant.name },
@@ -56,10 +56,10 @@ export function Billing() {
   const pagination = usePagination(invoices.length, pageSizes[0], JSON.stringify([range, tenantId]));
   const { offset, pageSize } = pagination;
   return <div className={styles.pageStack}>
-    <Group justify="space-between">
+    <Group justify="space-between" className={styles.periodBar}>
       <Text size="sm" c="dimmed">Charges in {rangeLabel(range)}</Text>
       <Select aria-label="Billing period" data={months.map(({ value, label }) => ({ value, label }))}
-        value={currentMonth?.value ?? null} placeholder="Custom period" allowDeselect={false} w={185}
+        value={currentMonth?.value ?? null} placeholder="Custom period" allowDeselect={false} className={styles.billingPeriod}
         onChange={(value) => {
           const month = months.find((candidate) => candidate.value === value);
           if (month) setRange(month.dates);
@@ -67,9 +67,9 @@ export function Billing() {
         leftSection={<IconCalendar size={15} />} rightSection={<IconChevronDown size={13} />} />
     </Group>
     <div className={styles.billingMetrics}>
-      <MetricCard title="Total charges" value={money(sumCharges(records))} unit="USD" icon={IconCurrencyDollar} description="Selected period" />
-      <MetricCard title="Billed tenants" value={number(byTenant.length)} icon={IconUsersGroup} description="Tenants with usage charges" />
-      <MetricCard title="Invoice summaries" value={number(invoices.length)} icon={IconReceipt2} description="One per tenant and month" />
+      <MetricCard title="Total charges" value={money(sumCharges(records))} unit="USD" primary description="Selected period" />
+      <MetricCard title="Billed tenants" value={number(byTenant.length)} description="Tenants with usage charges" />
+      <MetricCard title="Invoice summaries" value={number(invoices.length)} description="One per tenant and month" />
     </div>
     <div className={styles.twoColumns}>
       <Panel title="Charges by tenant">

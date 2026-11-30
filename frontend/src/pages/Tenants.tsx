@@ -91,7 +91,7 @@ export function Tenants() {
             <UnstyledButton className={table.link} onClick={() => setSelectedId(tenant.id)}>{tenant.name}</UnstyledButton>
             <code className={table.muted}>{tenant.id}</code>
           </div></Table.Td>
-          <Table.Td><span className={styles.badge} data-tier={tenant.tier}>{tenant.tier}</span></Table.Td>
+          <Table.Td><span className={table.muted}>{tenant.tier}</span></Table.Td>
           <Table.Td className={table.numeric}>{number(events.length)}</Table.Td>
           <Table.Td className={table.numeric + ' ' + table.charge}>{money(chargeCents)}</Table.Td>
           <Table.Td className={table.numeric}>{number(activeServices)}</Table.Td>

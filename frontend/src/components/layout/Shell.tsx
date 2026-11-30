@@ -38,8 +38,8 @@ function Sidebar({ collapsed = false, onToggle, onNavigate }: { collapsed?: bool
     <div className={styles.sidebarContent} data-collapsed={collapsed || undefined}>
       <div className={styles.brandRow}>
         <NavLink to="/" className={styles.brand} aria-label="AWS Billing home" onClick={onNavigate}>
-          <span className={styles.brandIcon}><IconCloud size={21} stroke={1.85} /></span>
-          {!collapsed && <span><strong>AWS Billing</strong><small>Cost &amp; usage</small></span>}
+          <span className={styles.brandIcon}><IconCloud size={17} stroke={1.75} /></span>
+          {!collapsed && <span><strong>AWS Billing</strong></span>}
         </NavLink>
       </div>
       <nav aria-label="Main navigation" className={styles.navigation}>
@@ -48,7 +48,7 @@ function Sidebar({ collapsed = false, onToggle, onNavigate }: { collapsed?: bool
           {section.items.map(({ path, name, icon: Icon }) => (
             <Tooltip key={path} label={name} position="right" disabled={!collapsed}>
               <NavLink to={path} end aria-label={name} onClick={onNavigate} className={styles.navItem}>
-                <Icon size={19} stroke={1.65} aria-hidden />
+                <Icon size={17} stroke={1.65} aria-hidden />
                 {!collapsed && <span>{name}</span>}
               </NavLink>
             </Tooltip>
@@ -58,7 +58,7 @@ function Sidebar({ collapsed = false, onToggle, onNavigate }: { collapsed?: bool
       {onToggle && <div className={styles.sidebarFooter}>
         <Tooltip label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} position="right" disabled={!collapsed}>
           <UnstyledButton onClick={onToggle} className={styles.collapse} aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!collapsed}>
-            <CollapseIcon size={19} stroke={1.65} aria-hidden />{!collapsed && 'Collapse sidebar'}
+            <CollapseIcon size={17} stroke={1.65} aria-hidden />{!collapsed && 'Collapse sidebar'}
           </UnstyledButton>
         </Tooltip>
       </div>}
@@ -69,7 +69,7 @@ function Sidebar({ collapsed = false, onToggle, onNavigate }: { collapsed?: bool
 function ThemeMenu() {
   const { colorScheme, setColorScheme } = useMantineColorScheme();
   const current = themeModes.find((mode) => mode.value === colorScheme) ?? themeModes[2];
-  return <Menu position="bottom-end" width={144} shadow="md" withArrow>
+  return <Menu position="bottom-end" width={144}>
     <Menu.Target>
       <ActionIcon variant="default" size={34} aria-label={'Theme, current mode: ' + current.name} title="Change theme">
         <current.icon size={17} stroke={1.75} />
@@ -141,7 +141,7 @@ function ScopeControls() {
       </Button>
     </Tooltip>
     <VisuallyHidden role="status">{status}</VisuallyHidden>
-    {refreshStatus === 'error' && <Text c="red" size="xs" role="alert">{status}</Text>}
+    {refreshStatus === 'error' && <Text c="var(--error)" size="sm" role="alert">{status}</Text>}
   </div>;
 }
 

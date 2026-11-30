@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { AreaChart, DonutChart } from '@mantine/charts';
+import { DonutChart, LineChart } from '@mantine/charts';
 import { Group, Select } from '@mantine/core';
 import { IconChevronDown } from '@tabler/icons-react';
 import { useDashboard } from '../../hooks/useDashboard';
@@ -14,7 +14,7 @@ export const gridDefaults = {
   gridColor: 'var(--line)',
   textColor: 'var(--muted)',
   tickLine: 'none' as const,
-  gridProps: { strokeDasharray: '4 4' },
+  gridProps: { strokeDasharray: '3 4' },
 };
 
 export function SpendTrend() {
@@ -22,18 +22,18 @@ export function SpendTrend() {
   const [interval, setInterval] = useState<'Daily' | 'Weekly'>('Daily');
   const data = useMemo(() => trendData(records, range, interval), [records, range, interval]);
   return <Panel title="Usage charge trends" description={interval + ' charges for the selected period'}
-    action={<Select data={['Daily', 'Weekly']} aria-label="Charge trend interval" size="xs" w={86} value={interval} allowDeselect={false}
+    action={<Select data={['Daily', 'Weekly']} aria-label="Charge trend interval" size="xs" w={94} value={interval} allowDeselect={false}
       rightSection={<IconChevronDown size={13} />} onChange={(value) => setInterval(value === 'Weekly' ? 'Weekly' : 'Daily')} />}>
     {records.length ? <div className={styles.chartBody}>
-      <AreaChart
-        {...gridDefaults} h={213} data={data} dataKey="period" aria-label={interval + ' usage charges in US dollars'}
+      <LineChart
+        {...gridDefaults} h={204} data={data} dataKey="period" aria-label={interval + ' usage charges in US dollars'}
         series={[{ name: 'charge', label: 'Charges', color: 'var(--chart)' }]}
-        strokeWidth={2} withGradient fillOpacity={0.19} withDots={data.length === 1}
+        strokeWidth={2} curveType="linear" withDots={data.length === 1}
         valueFormatter={money}
-        xAxisProps={{ minTickGap: 26, tickMargin: 9, interval: 'preserveStartEnd', fontSize: 11, tickFormatter: (value: string) => value.split(' – ')[0] }}
-        yAxisProps={{ width: 58, tickMargin: 7, fontSize: 11, tickFormatter: chartMoney, domain: [0, 'auto'] }}
-        areaChartProps={{ margin: { top: 8, right: 12, bottom: 4, left: 0 }, accessibilityLayer: true }}
-        areaProps={{ isAnimationActive: false }}
+        xAxisProps={{ minTickGap: 26, tickMargin: 9, interval: 'preserveStartEnd', fontSize: 12, tickFormatter: (value: string) => value.split(' – ')[0] }}
+        yAxisProps={{ width: 58, tickMargin: 7, fontSize: 12, tickFormatter: chartMoney, domain: [0, 'auto'] }}
+        lineChartProps={{ margin: { top: 8, right: 12, bottom: 4, left: 0 }, accessibilityLayer: true }}
+        lineProps={{ isAnimationActive: false }}
       />
     </div> : <Empty title="No charges in this period" detail="Choose another tenant or date range to see spending trends." />}
   </Panel>;

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Button, Drawer, Group, Select, Stack, Table, Text, TextInput, UnstyledButton } from '@mantine/core';
-import { IconArrowDown, IconArrowUp, IconArrowsSort, IconChevronDown, IconDownload, IconSearch } from '@tabler/icons-react';
+import { ActionIcon, Button, Drawer, Group, Select, Stack, Table, Text, TextInput, Tooltip, UnstyledButton, VisuallyHidden } from '@mantine/core';
+import { IconArrowDown, IconArrowUp, IconArrowsSort, IconCheck, IconChevronDown, IconCopy, IconDownload, IconSearch } from '@tabler/icons-react';
+import { useClipboard } from '@mantine/hooks';
 import { useDashboard } from '../../hooks/useDashboard';
 import { usePagination } from '../../hooks/usePagination';
 import type { UsageEvent } from '../../types/billing';
@@ -23,6 +24,7 @@ const columns: { label: string; field?: SortField; numeric?: boolean }[] = [
 
 export function EventDrawer({ event, onClose, stackId }: { event: UsageEvent | null; onClose: () => void; stackId?: string }) {
   const { snapshot } = useDashboard();
+  const clipboard = useClipboard();
   const tenant = snapshot.tenants.find(({ id }) => id === event?.tenant_id);
   const service = snapshot.services.find(({ service_code }) => service_code === event?.service_code);
   return <Drawer stackId={stackId} opened={event !== null} onClose={onClose} position="right" size="md" title="Event details" padding="lg"
@@ -30,10 +32,20 @@ export function EventDrawer({ event, onClose, stackId }: { event: UsageEvent | n
     {event && <Stack gap="md">
       <div>
         <Text size="xs" c="dimmed">Recorded charge</Text>
-        <Text size="xl" fw={700}>{money(event.chargeCents)} USD</Text>
+        <Text size="xl" fw={700} className={styles.drawerAmount}>{money(event.chargeCents)} USD</Text>
       </div>
       <DetailRows entries={[
-        { label: 'Event UUID', value: <code>{event.event_id}</code> },
+        { label: 'Event UUID', value: <div className={styles.uuidDetail}>
+          <code>{event.event_id}</code>
+          <Tooltip label={clipboard.error ? 'Copy unavailable' : clipboard.copied ? 'Copied' : 'Copy event UUID'}>
+            <ActionIcon variant="default" size={28} aria-label="Copy event UUID" onClick={() => clipboard.copy(event.event_id)}>
+              {clipboard.copied ? <IconCheck size={15} /> : <IconCopy size={15} />}
+            </ActionIcon>
+          </Tooltip>
+          <VisuallyHidden role="status">
+            {clipboard.error ? 'Copy unavailable' : clipboard.copied ? 'Event UUID copied' : ''}
+          </VisuallyHidden>
+        </div> },
         { label: 'Tenant', value: tenant?.name },
         { label: 'Tenant ID', value: <code>{event.tenant_id}</code> },
         { label: 'Service', value: service?.name },
@@ -88,7 +100,7 @@ export function EventTable({ overview = false }: { overview?: boolean }) {
       {!overview && <Button className={styles.export} variant="default" size="xs" disabled={filtered.length === 0} onClick={() => exportUsageCsv(filtered)}
         leftSection={<IconDownload size={15} stroke={1.8} />}>Export CSV</Button>}
     </div>
-    <TableFrame label={overview ? 'Recent usage records' : 'Usage event log'} minWidth={overview ? 760 : 1050}>
+    <TableFrame label={overview ? 'Recent usage records' : 'Usage event log'} minWidth={overview ? 760 : 840}>
       <Table.Thead><Table.Tr>
         {columns.map(({ label, field, numeric }) => {
           const active = !!field && sort.field === field;
@@ -108,13 +120,13 @@ export function EventTable({ overview = false }: { overview?: boolean }) {
           const eventService = servicesByCode.get(event.service_code);
           return <Table.Tr key={event.event_id}>
             <Table.Td><UnstyledButton className={styles.link + ' ' + styles.eventCode} title={event.event_id}
-              aria-label={'View event ' + event.event_id} onClick={() => setSelected(event)}>{overview ? eventLabel(event.event_id) : event.event_id}</UnstyledButton></Table.Td>
+              aria-label={'View event ' + event.event_id} onClick={() => setSelected(event)}>{eventLabel(event.event_id)}</UnstyledButton></Table.Td>
             <Table.Td>{overview ? tenant?.name : <code title={tenant?.name}>{event.tenant_id}</code>}</Table.Td>
-            <Table.Td><Group gap={7} wrap="nowrap"><ServiceDot color={eventService?.color ?? 'var(--chart)'} />{overview ? eventService?.name : event.service_code}</Group></Table.Td>
+            <Table.Td><Group gap={7} wrap="nowrap"><ServiceDot color={eventService?.color ?? 'var(--chart)'} />{overview ? eventService?.name : <code>{event.service_code}</code>}</Group></Table.Td>
             <Table.Td className={styles.numeric}>{number(event.usage_amount)}</Table.Td>
             <Table.Td className={styles.muted}>{event.unit}</Table.Td>
             <Table.Td className={styles.numeric + ' ' + styles.charge}>{money(event.chargeCents)}</Table.Td>
-            <Table.Td className={styles.muted}><time dateTime={new Date(event.timestamp).toISOString()}>{fullDay(event.timestamp)}, {clock(event.timestamp)}</time></Table.Td>
+            <Table.Td className={styles.muted}><time className={styles.tabular} dateTime={new Date(event.timestamp).toISOString()}>{fullDay(event.timestamp)}, {clock(event.timestamp)}</time></Table.Td>
           </Table.Tr>;
         })}
         {!pageEvents.length && <Table.Tr><Table.Td colSpan={columns.length}><Empty /></Table.Td></Table.Tr>}
