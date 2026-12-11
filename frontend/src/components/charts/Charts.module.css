@@ -13,8 +13,8 @@
 .ringText strong { font-size: 14px; font-weight: 650; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .ringText span { font-size: 11px; color: var(--muted); margin-top: 3px; }
 .breakdown { margin: 0; padding: 0; min-width: 0; list-style: none; }
-.serviceLine { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(42px, auto); gap: 9px; align-items: center; min-height: 33px; font-size: 12px; }
-.serviceLine + .serviceLine { border-top: 1px solid var(--subtle-line); }
+.serviceLine { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(42px, auto); gap: 9px; align-items: center; min-height: 39px; padding-bottom: 4px; font-size: 12px; }
+
 .serviceName { min-width: 0; color: var(--ink); line-height: 1.3; }
 .serviceCharge { font-weight: 630; text-align: right; font-variant-numeric: tabular-nums; }
 .servicePercent { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
@@ -29,7 +29,31 @@
   .ring > :first-child { transform: scale(.9); transform-origin: top left; }
   .serviceLine { gap: 6px; grid-template-columns: minmax(0, 1fr) auto minmax(36px, auto); }
 }
-@media (max-width: 365px) {
+@media (max-width: 435px) {
   .donutBody { grid-template-columns: 1fr; justify-items: center; }
   .donutBody .breakdown { width: 100%; }
 }
+
+.serviceLine { position: relative; }
+.shareTrack {
+  position: absolute;
+  inset: auto 0 2px;
+  height: 3px;
+  background: var(--elevated);
+  border-radius: 4px;
+}
+.shareTrack span { display: block; height: 100%; border-radius: inherit; transform-origin: left; }
+.ringText strong { font-size: 13px; }
+.chartBody :global(.recharts-cartesian-grid-horizontal) { opacity: .8; }
+.chartBody :global(.recharts-tooltip-cursor) { stroke: var(--muted); stroke-dasharray: 4 4; }
+@media (prefers-reduced-motion: no-preference) {
+  .shareTrack span { transition: width .4s ease-out; animation: extend .55s ease-out; }
+  .chartBody :global(.recharts-line-curve) { animation: reveal .42s ease-out; }
+  .ring :global(.recharts-pie) { animation: draw .55s ease-out; transform-origin: center; }
+  .ring :global(.recharts-sector) { transition: opacity .18s; }
+  .ring :global(.recharts-pie):has(:global(.recharts-sector:hover)) :global(.recharts-sector:not(:hover)) { opacity: .48; }
+  .serviceLine:hover .shareTrack span { scale: 1 1.5; }
+}
+@keyframes extend { from { scale: 0 1; } }
+@keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes draw { from { opacity: 0; transform: rotate(-25deg) scale(.9); } }

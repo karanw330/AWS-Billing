@@ -46,6 +46,9 @@ export function ServiceBreakdown({ totals }: { totals: ServiceTotal[] }) {
       <Group gap={7} wrap="nowrap" className={styles.serviceName}><ServiceDot color={service.color} />{service.name}</Group>
       <span className={styles.serviceCharge}>{money(chargeCents)}</span>
       <span className={styles.servicePercent}>{(total ? chargeCents / total * 100 : 0).toFixed(1)}%</span>
+      <span className={styles.shareTrack} aria-hidden>
+        <span style={{ width: (total ? chargeCents / total * 100 : 0) + '%', background: service.color }} />
+      </span>
     </li>)}
   </ul>;
 }

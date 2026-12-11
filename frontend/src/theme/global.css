@@ -1,49 +1,49 @@
 :root {
   color-scheme: light;
-  --canvas: #F6F6F7;
-  --sidebar: #FAFAFA;
+  --canvas: #F4F6FA;
+  --sidebar: #FFFFFF;
   --surface: #FFFFFF;
-  --elevated: #EEEEF0;
-  --line: #E1E2E5;
-  --ink: #202124;
-  --muted: #686B73;
-  --accent: #4467C4;
+  --elevated: #EDF1F8;
+  --line: #DCE2EC;
+  --ink: #162339;
+  --muted: #596981;
+  --accent: #315BCF;
   --accent-ink: #FFFFFF;
   --success: #2D7459;
   --warning: #80591E;
   --error: #A24747;
   --chart: var(--accent);
-  --chart-secondary: #7254A0;
+  --chart-secondary: #8055C7;
   --service-ec2: var(--accent);
-  --service-s3: #347C73;
-  --service-dynamodb: #785DA8;
-  --service-lambda: #A26839;
-  --service-bedrock: #59798C;
+  --service-s3: #14887C;
+  --service-dynamodb: #885CD9;
+  --service-lambda: #CC7834;
+  --service-bedrock: #398EBD;
   --panel-padding: 16px;
-  --section-gap: 16px;
-  --radius: 7px;
+  --section-gap: 15px;
+  --radius: 10px;
 }
 
 :root[data-mantine-color-scheme='dark'] {
   color-scheme: dark;
-  --canvas: #111214;
-  --sidebar: #151618;
-  --surface: #18191C;
-  --elevated: #232428;
-  --line: #2C2E33;
-  --ink: #F0F0F2;
-  --muted: #9598A1;
-  --accent: #819CEB;
-  --accent-ink: #111214;
+  --canvas: #0C111C;
+  --sidebar: #101725;
+  --surface: #141D2D;
+  --elevated: #202C42;
+  --line: #29374D;
+  --ink: #EFF4FF;
+  --muted: #A5B3CA;
+  --accent: #89A8FF;
+  --accent-ink: #0C111C;
   --success: #71B99A;
   --warning: #D4AD68;
   --error: #D97878;
   --chart-secondary: #AB92D3;
   --service-ec2: var(--accent);
-  --service-s3: #72AF9F;
-  --service-dynamodb: #AD95CB;
-  --service-lambda: #CCA175;
-  --service-bedrock: #87A7BC;
+  --service-s3: #53C7B1;
+  --service-dynamodb: #B195F9;
+  --service-lambda: #F1A769;
+  --service-bedrock: #62BDEB;
 }
 
 html:root[data-mantine-color-scheme] {
@@ -160,4 +160,33 @@ html:root[data-mantine-color-scheme] .mantine-Input-input:focus-within { --input
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Keep controls and numeric columns visually stable across scope changes. */
+body { font-variant-numeric: tabular-nums; }
+.mantine-Button-root, .mantine-ActionIcon-root, .mantine-Input-input { border-radius: 8px; }
+.mantine-Button-root[data-variant='default']:hover,
+.mantine-ActionIcon-root[data-variant='default']:hover { color: var(--accent); border-color: var(--accent); }
+.mantine-Drawer-title { letter-spacing: -.025em; }
+.mantine-Drawer-header { min-height: 62px; }
+.mantine-Drawer-content { border-inline-start: 1px solid var(--line); }
+.mantine-Menu-item, .mantine-Combobox-option { border-radius: 6px; }
+.mantine-Popover-dropdown, .mantine-Menu-dropdown, .mantine-Select-dropdown,
+.mantine-ChartTooltip-tooltip { border-radius: var(--radius); border-color: var(--line); }
+html:root[data-mantine-color-scheme] .mantine-Input-input:focus-within {
+  outline: 3px solid var(--accent-wash);
+}
+.mantine-Pagination-control { border-color: var(--line); }
+@keyframes billing-enter {
+  from { opacity: 0; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes billing-grow { from { scale: 0 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mantine-Button-root, .mantine-ActionIcon-root, .mantine-Input-input, .mantine-Pagination-control {
+    transition: background-color .16s, color .16s, border-color .16s, scale .16s;
+  }
+  .mantine-Button-root:active, .mantine-ActionIcon-root:active,
+  .mantine-Pagination-control:active { scale: .96; }
+  main > div:last-child, .mantine-Drawer-body { animation: billing-enter .23s ease-out; }
 }

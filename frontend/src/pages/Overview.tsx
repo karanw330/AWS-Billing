@@ -1,3 +1,4 @@
+import { IconCurrencyDollar, IconActivity, IconUsersGroup, IconStack2 } from '@tabler/icons-react';
 import { useMemo } from 'react';
 import { useDashboard } from '../hooks/useDashboard';
 import { scopeEvents, sumCharges } from '../services/selectors';
@@ -24,12 +25,12 @@ export function Overview() {
   const eventChange = percentChange(records.length, previous.length);
   return <div className={styles.pageStack}>
     <div className={styles.metrics}>
-      <MetricCard title="Total charges" value={money(total)} unit="USD" primary
+      <MetricCard icon={IconCurrencyDollar} title="Total charges" value={money(total)} unit="USD" primary
         description={chargeChange === undefined ? 'Selected period' : 'vs. previous period'} change={chargeChange} />
-      <MetricCard title="Usage events" value={number(records.length)}
+      <MetricCard icon={IconActivity} title="Usage events" value={number(records.length)}
         description={eventChange === undefined ? 'Successfully processed' : 'vs. previous period'} change={eventChange} />
-      <MetricCard title="Active tenants" value={number(active)} description={tenantId ? 'Selected tenant' : 'of ' + number(snapshot.tenants.length) + ' tenants'} />
-      <MetricCard title="Services used" value={number(servicesUsed)} description={'of ' + number(snapshot.services.length) + ' supported services'} />
+      <MetricCard icon={IconUsersGroup} title="Active tenants" value={number(active)} description={tenantId ? 'Selected tenant' : 'of ' + number(snapshot.tenants.length) + ' tenants'} />
+      <MetricCard icon={IconStack2} title="Services used" value={number(servicesUsed)} description={'of ' + number(snapshot.services.length) + ' supported services'} />
     </div>
     <div className={styles.overviewCharts}><SpendTrend /><SpendByService /></div>
     <EventTable overview />

@@ -1,3 +1,4 @@
+import { IconCircleCheck, IconClock, IconClockBolt, IconHourglass, IconCopy, IconRefresh, IconMailExclamation, IconAlertTriangle } from '@tabler/icons-react';
 import { useMemo } from 'react';
 import { LineChart } from '@mantine/charts';
 import { IconFlask } from '@tabler/icons-react';
@@ -21,10 +22,10 @@ export function PipelineHealth() {
       <IconFlask size={16} stroke={1.75} aria-hidden /> Simulated pipeline metrics for the selected tenant and dates.
     </div>
     <div className={styles.metrics}>
-      <MetricCard title="Processed events" value={number(metrics.processed)} description="Successful usage events" />
-      <MetricCard title="Processing latency · p50" value={metrics.processed ? number(metrics.p50) : '—'} unit="ms" description="Median processing time" />
-      <MetricCard title="Processing latency · p95" value={metrics.processed ? number(metrics.p95) : '—'} unit="ms" description="95th percentile processing time" />
-      <MetricCard title="Kafka consumer lag" value={metrics.lastSampleDate ? number(metrics.lag) : '—'} unit="events"
+      <MetricCard icon={IconCircleCheck} title="Processed events" value={number(metrics.processed)} description="Successful usage events" />
+      <MetricCard icon={IconClock} title="Processing latency · p50" value={metrics.processed ? number(metrics.p50) : '—'} unit="ms" description="Median processing time" />
+      <MetricCard icon={IconClockBolt} title="Processing latency · p95" value={metrics.processed ? number(metrics.p95) : '—'} unit="ms" description="95th percentile processing time" />
+      <MetricCard icon={IconHourglass} title="Kafka consumer lag" value={metrics.lastSampleDate ? number(metrics.lag) : '—'} unit="events"
         description={metrics.lastSampleDate ? 'Last sample · ' + shortDay(metrics.lastSampleDate) : 'No samples in selected period'} />
     </div>
     <div className={styles.twoColumns}>
@@ -47,10 +48,10 @@ export function PipelineHealth() {
       </Panel>
     </div>
     <div className={styles.metrics}>
-      <MetricCard title="Duplicate events" value={number(metrics.duplicates)} description="Duplicate deliveries detected" />
-      <MetricCard title="Retries" value={number(metrics.retries)} description="Retry attempts recorded" />
-      <MetricCard title="Dead-letter events" value={number(metrics.deadLetters)} description="Events sent to the dead-letter topic" />
-      <MetricCard title="Processing failures" value={number(metrics.failures)} description="Failed attempts, including retryable failures" />
+      <MetricCard icon={IconCopy} title="Duplicate events" value={number(metrics.duplicates)} description="Duplicate deliveries detected" />
+      <MetricCard icon={IconRefresh} title="Retries" value={number(metrics.retries)} description="Retry attempts recorded" />
+      <MetricCard icon={IconMailExclamation} title="Dead-letter events" value={number(metrics.deadLetters)} description="Events sent to the dead-letter topic" />
+      <MetricCard icon={IconAlertTriangle} title="Processing failures" value={number(metrics.failures)} description="Failed attempts, including retryable failures" />
     </div>
   </div>;
 }

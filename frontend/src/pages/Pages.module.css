@@ -2,15 +2,12 @@
 .metrics, .billingMetrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  gap: 12px;
 }
 .billingMetrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.metrics > :not(:first-child), .billingMetrics > :not(:first-child) { border-inline-start: 1px solid var(--subtle-line); }
 
 .overviewCharts, .twoColumns { display: grid; gap: var(--section-gap); }
-.overviewCharts { grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr); }
+.overviewCharts { grid-template-columns: minmax(0, 1.38fr) minmax(380px, 1fr); }
 .twoColumns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .panelPad { padding: 0 var(--panel-padding) 6px; }
 .breakdownRow {
@@ -19,7 +16,7 @@
   align-items: center;
   gap: 10px;
   border-top: 1px solid var(--subtle-line);
-  min-height: 33px;
+  min-height: 37px;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -37,10 +34,25 @@
 @media (max-width: 810px) { .overviewCharts { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 650px) {
   .metrics, .billingMetrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .metrics > :nth-child(odd), .billingMetrics > :nth-child(odd) { border-inline-start: 0; }
-  .metrics > :nth-child(n + 3), .billingMetrics > :nth-child(n + 3) { border-top: 1px solid var(--subtle-line); }
   .billingMetrics > :first-child { grid-column: 1 / -1; }
-  .billingMetrics > :nth-child(2) { border-top: 1px solid var(--subtle-line); border-inline-start: 0; }
-  .billingMetrics > :nth-child(3) { border-inline-start: 1px solid var(--subtle-line); }
   .twoColumns { grid-template-columns: minmax(0, 1fr); }
 }
+
+.metricsNotice { color: var(--muted); padding: 9px 12px; background: var(--accent-wash); border-radius: 8px; }
+.metricsNotice svg { color: var(--accent); }
+.breakdownRow:hover { background: var(--hover); }
+@media (max-width: 650px) { .metrics, .billingMetrics { gap: 9px; } }
+
+.tier {
+  --tier-color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  color: var(--tier-color);
+  background: color-mix(in srgb, var(--tier-color) 9%, transparent);
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.tier[data-tier='Enterprise'] { --tier-color: var(--accent); }
+.tier[data-tier='Mid-size'] { --tier-color: var(--success); }

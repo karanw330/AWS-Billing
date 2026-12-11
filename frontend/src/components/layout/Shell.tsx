@@ -95,7 +95,7 @@ function ScopeControls() {
   const end = Date.parse(snapshot.availableRange[1]);
   const status = { idle: '', refreshing: 'Refreshing demo data', refreshed: 'Demo data refreshed', error: 'Could not refresh demo data' }[refreshStatus];
   const RefreshIcon = refreshStatus === 'refreshed' ? IconCheck : IconRefresh;
-  return <div className={styles.scopeControls}>
+  return <div className={styles.scopeControls} data-refresh={refreshStatus}>
     <Select
       aria-label="Tenant"
       data={[{ value: 'all', label: 'All tenants' }, ...snapshot.tenants.map(({ id, name }) => ({ value: id, label: name }))]}
@@ -183,7 +183,7 @@ export function Shell() {
       <main className={styles.main} id="main-content" tabIndex={-1}>
         <div className={styles.pageHeader}>
           <div>
-            <h1>{page.name}</h1>
+            <h1 key={page.name}>{page.name}</h1>
             <p>{page.subtitle}</p>
           </div>
           <ScopeControls />

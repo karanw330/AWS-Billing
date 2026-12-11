@@ -37,3 +37,23 @@
   .filter { width: 144px; max-width: 100%; }
   .export { margin-left: 0; }
 }
+
+.table thead { background: var(--canvas); }
+.table th { letter-spacing: .005em; }
+.table tbody tr:hover { background: var(--accent-wash); }
+.table tbody tr:focus-within { background: var(--accent-wash); }
+.table .charge { letter-spacing: -.015em; }
+.table .eventCode { font-weight: 570; }
+.table code { font-size: 12px; }
+.sort[data-active] svg { color: var(--accent); }
+.controls { padding-bottom: 14px; }
+.scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.footer { padding-block: 12px; }
+.export:global(.mantine-Button-root) { color: var(--accent); background: var(--accent-wash); border-color: transparent; }
+.export:global(.mantine-Button-root):hover { border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .sort svg { transition: translate .16s ease; }
+  .sort:hover svg { translate: 0 -1px; }
+  .table tbody tr { animation: rowIn .2s ease-out; }
+}
+@keyframes rowIn { from { opacity: .45; } }

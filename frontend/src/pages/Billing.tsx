@@ -1,3 +1,4 @@
+import { IconCurrencyDollar, IconUsersGroup, IconReceipt2 } from '@tabler/icons-react';
 import { useMemo, useState } from 'react';
 import { Drawer, Group, Select, Stack, Table, Text, UnstyledButton } from '@mantine/core';
 import { IconCalendar, IconChevronDown } from '@tabler/icons-react';
@@ -67,9 +68,9 @@ export function Billing() {
         leftSection={<IconCalendar size={15} />} rightSection={<IconChevronDown size={13} />} />
     </Group>
     <div className={styles.billingMetrics}>
-      <MetricCard title="Total charges" value={money(sumCharges(records))} unit="USD" primary description="Selected period" />
-      <MetricCard title="Billed tenants" value={number(byTenant.length)} description="Tenants with usage charges" />
-      <MetricCard title="Invoice summaries" value={number(invoices.length)} description="One per tenant and month" />
+      <MetricCard icon={IconCurrencyDollar} title="Total charges" value={money(sumCharges(records))} unit="USD" primary description="Selected period" />
+      <MetricCard icon={IconUsersGroup} title="Billed tenants" value={number(byTenant.length)} description="Tenants with usage charges" />
+      <MetricCard icon={IconReceipt2} title="Invoice summaries" value={number(invoices.length)} description="One per tenant and month" />
     </div>
     <div className={styles.twoColumns}>
       <Panel title="Charges by tenant">

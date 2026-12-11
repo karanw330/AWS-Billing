@@ -1,5 +1,5 @@
 import { Paper, Text, Title } from '@mantine/core';
-import { IconInbox } from '@tabler/icons-react';
+import { IconInbox, IconTrendingDown, IconTrendingUp, type TablerIcon } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 import styles from './Display.module.css';
 
@@ -28,15 +28,18 @@ export function Empty({ title = 'No matching records', detail = 'Try a different
   </div>;
 }
 
-export function MetricCard({ title, value, unit, description, change, primary = false }: {
+export function MetricCard({ icon: Icon, title, value, unit, description, change, primary = false }: {
   title: string; value: string; unit?: string; description: string; change?: number;
-  primary?: boolean;
+  primary?: boolean; icon: TablerIcon;
 }) {
   const changeLabel = change === undefined ? '' : (change > 0 ? '+' : '') + change.toFixed(1) + '%';
+  const Trend = change !== undefined && change < 0 ? IconTrendingDown : IconTrendingUp;
   return <section className={styles.metric} data-primary={primary || undefined}>
-    <Title order={2} className={styles.metricTitle}>{title}</Title>
-    <div className={styles.metricValue}>{value}{unit && <span className={styles.metricUnit}>{unit}</span>}</div>
-    <div className={styles.metricFoot}>{changeLabel && <span className={styles.metricChange}>{changeLabel}</span>}<span>{description}</span></div>
+    <Title order={2} className={styles.metricTitle}>
+      <span className={styles.metricIcon}><Icon size={16} stroke={1.8} aria-hidden /></span>{title}
+    </Title>
+    <div className={styles.metricValue}><span key={value} className={styles.figure}>{value}</span>{unit && <span className={styles.metricUnit}>{unit}</span>}</div>
+    <div className={styles.metricFoot}>{changeLabel && <span className={styles.metricChange}>{!!change && <Trend size={14} aria-hidden />}{changeLabel}</span>}<span>{description}</span></div>
   </section>;
 }
 
